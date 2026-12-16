@@ -66,8 +66,19 @@ TERMINAL_TYPE              = "Android"
 ```
 
 Также клиент один раз генерирует и сохраняет два стабильных идентификатора устройства:
-- `deviceId` — UUID v4
-- `instanceId` — UUID v4 (используется и как `instanceId`, и как `entToken`)
+- `deviceId` — 16-символьный hex (`ANDROID_ID`) или UUID v4.
+- `instanceId` (он же `entToken`) — **строго Base64 (без переносов строк) от JSON-объекта `EntToken`** (если передать обычный UUID вместо Base64-JSON, `/aas/oauth2/te` упадёт с `ESIA-007007`!):
+
+```json
+{
+  "persistent": { "device_id": "<deviceId>" },
+  "rnd_id": "<uuid-v4>",
+  "app_name": "MP_SCHOOL",
+  "phone_model": "Pixel 8",
+  "os_type": "android",
+  "os_version": "14"
+}
+```
 
 ---
 
